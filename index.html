@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Page for You 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3, #d299c2);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .firework {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ff1493, #00ffff, #ffff00, #ff4500);
+            border-radius: 50%;
+            animation: explode 3s infinite ease-out;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+        }
+        @keyframes explode {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(2) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+        header {
+            padding: 30px 20px;
+            font-size: 2.5em;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: bounceIn 1s ease-out;
+        }
+        header h1 {
+            margin: 0;
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+        }
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 0.5em;
+            color: #666;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .section {
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffb6c1;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-top: 0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px 5px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.6);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .game {
+            display: none;
+        }
+        #balloonContainer {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .balloon {
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #ffb6c1, #ff69b4, #ff1493);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            cursor: pointer;
+            animation: float 4s infinite ease-in-out;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+            transition: all 0.2s ease;
+        }
+        .balloon:hover {
+            transform: scale(1.2);
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: #666;
+            transform: translateX(-50%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        .score-display {
+            font-size: 1.5em;
+            color: #ff1493;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        #question {
+            font-size: 1.4em;
+            color: #333;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        #options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        #options button {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .letter {
+            display: none;
+            text-align: left;
+        }
+        .letter-content {
+            background: rgba(255, 248, 240, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(255, 105, 180, 0.2);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3em;
+            line-height: 2;
+            color: #8b4513;
+            margin: 20px 0;
+        }
+        .letter-content p {
+            margin: 20px 0;
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff69b4, #00ffff);
+            animation: fall 4s linear infinite;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .cute-element {
+            position: fixed;
+            font-size: 2em;
+            animation: sparkle 2s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.3) rotate(10deg); opacity: 0.7; }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff69b4, #ffb6c1, #ff1493);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 15px;
+        }
+        .feedback {
+            font-size: 1.3em;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .correct-feedback {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+        .wrong-feedback {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+        }
+        @media (max-width: 768px) {
+            header {
+                font-size: 1.8em;
+                padding: 20px 15px;
+                margin: 10px;
+            }
+            .section {
+                margin: 10px;
+                padding: 20px 15px;
+            }
+            .section h2 {
+                font-size: 2em;
+            }
+            button {
+                padding: 12px 24px;
+                font-size: 1em;
+            }
+            #balloonContainer {
+                height: 300px;
+            }
+            .balloon {
+                width: 50px;
+                height: 65px;
+            }
+            .letter-content {
+                padding: 25px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="1.mp3" type="audio/mpeg">
+        <source src="background-music.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <audio id="letterMusic" loop>
+        <source src="2.mp3" type="audio/mpeg">
+        <source src="letter-music.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Music Control Button -->
+    <button id="musicToggle" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; border-radius: 50%; width: 60px; height: 60px; font-size: 1.5em; padding: 0;" onclick="toggleMusic()">
+        🔊
+    </button>
+    
+    <!-- Cute floating elements -->
+    <div class="cute-element" style="top: 10%; left: 10%;">✨</div>
+    <div class="cute-element" style="top: 20%; right: 15%;">💖</div>
+    <div class="cute-element" style="bottom: 30%; left: 20%;">⭐</div>
+    <div class="cute-element" style="bottom: 20%; right: 10%;">🌟</div>
+    <div class="cute-element" style="top: 50%; left: 5%;">💝</div>
+    <div class="cute-element" style="top: 60%; right: 8%;">🌺</div>
+
+    <header id="mainHeader">
+        <h1>🎉 Something Special For You! 🎉</h1>
+        <p>A fun journey awaits! 🌈✨</p>
+    </header>
+
+    <!-- Welcome Section -->
+    <div class="section" id="welcomeSection">
+        <h2>Welcome! 🎈</h2>
+        <p style="font-size: 1.2em; color: #666;">I made this special page just for you! Play through these fun games to unlock a heartfelt message waiting at the end. 💕</p>
+        <p style="font-size: 1.1em; color: #888;">Are you ready to start this magical journey?</p>
+        <button onclick="startGames()">Let's Begin! 🌟</button>
+    </div>
+
+    <!-- Balloon Game -->
+    <div class="section game" id="balloonGame">
+        <h2>Balloon Pop Challenge! 🎈</h2>
+        <p style="font-size: 1.1em;">Pop all 8 balloons to continue! Each one is worth 10 points! 🥳</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="balloonProgress"></div>
+        </div>
+        <div id="balloonContainer"></div>
+        <p class="score-display">Score: <span id="score">0</span> 🌟 | Popped: <span id="poppedCount">0</span>/8 🎈</p>
+        <button id="nextGameBtn" onclick="nextGame()" style="display: none;">Next Challenge! 💖</button>
+    </div>
+
+    <!-- Trivia Game -->
+    <div class="section game" id="triviaGame">
+        <h2>Love & Memory Quiz! 💭</h2>
+        <p style="font-size: 1.1em;">Answer these questions about us and special moments! 💕</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="triviaProgress"></div>
+        </div>
+        <div id="question"></div>
+        <div id="options"></div>
+        <div id="feedback"></div>
+        <p class="score-display">Correct Answers: <span id="correctCount">0</span>/5 ✨</p>
+        <button id="revealBtn" onclick="revealLetter()" style="display: none;">Reveal Your Letter 💌</button>
+    </div>
+
+    <!-- Letter Section -->
+    <div class="section letter" id="letterSection">
+        <h2>A Letter From My Heart 💌</h2>
+        <div class="letter-content">
+            <p style="text-align: center; font-size: 1.5em; color: #ff1493;">✨ To My Dearest ✨</p>
+            
+            <p>Happy New Year, my love! 🎊</p>
+            
+            <p>aaaahhhhh idk how to say this but kisi ko nhi pata hoga ki mai kitta jyada chahta tha ki ye saal jiske sath shuru kiya hai usi ke sath khatam bhi karu...kisi sapne ke trh shuru hua tha ye saal or beech me sapna tut gaya meri hi galti thi khair...waise apko pata hai ye jo gana background me chal raha hai ye kittna special hai mere liye itta ki apke jane ke baad meri iss sunne ki himmat nhi hui thi aaj itte dino baad iss gane ko sunte hue hi ye sab likh raha hu pata hai kya special hai iss gane ke baare me...if bataya hoga ye ki maien socha tha jab hamari shadi hogi or apki entry hogii to ye gaana mai bajwau apka hath thamu or fir yeeeyeyyeyey haam shadi kar lete...bas isi liye ye gana nhi sun pata tha fir mai...bht sari faltu baate likhne wala hu issme to uske liye advance me sorryyyyy...pata hai on 18th dec 2025 jab hamara practical hogya tha aap mere samne baithe the and maine head down kar rakha tha and aap baar baar bol rhe the sun sun uth uthh pata hai ku nhi uth raha tah? chehre se pata chal hi gaya hoga ki rone wali shakal ban gyi thi meri and bas ake hi cheez krna chahta tha uss time apko gale lagana jab pahili baar lagaya tha usse bhi jyada zor se and bas waise hi pakde rakhta wapas apke bahhoon me hoo jata...abhi bhi lagana chahta hu waise to but koi nhi agar kabhi wapas aoo ge to 4 5 cahto ke baad laga lena gale se...btw maine ye kabhi kaha nhi but jis din apne ayush se bola tha na preshan krta hai etc etc and wo nhi btana chahta but uske baad apne jo hath rakha tha naa gaal pr wo acha laga tha bhtt 👉👈 like ake moment ke liye bilkul hug jaisa laga mtlb aahhh kaise kahuuu bass bhttt acha lag raha tha yaar uss time bhtt time baad khairr yaar bht kuch bolna hai yaar mujhe kya kya likhuu jab aap gye and mujhe to kafi time laga accept krne me ki aah aab wo jaa chuki hai mishu let her go... to mere mind me ake hi cheez rehti thi bahar se mai jo bhi bolta ya krta pata nhi but mind ake hi cheez bolta tha mishu tujhe jo krna hai kar bas usse itta dur mat jaiyo ki usse wapas ana ho to koi rasta naa dikh raha ho and syd mai jo krna chahta tha wo ho bhi gaya ...mtlb wapas nhi aye and mai bol bhi nhi raha ki pakka aap wapas ajao ge mai bas kehna chahta hu ki chances hain syd although ye appe hi depend krta hai aap jo bhi krna chaho mera to kaam hai pyaar krna or intezar krna or ye mai hmesha krte rhu ga no matter what...kahir bht hogyi puraani baate  </p>
+            
+            <p>ye saal bht pyaara tha maine bht sari yaade banai apke sath or wo mai kabhi nhi bhulu ga kabhi bhi nhi or jo saal shuru ho raha hai usme pata nhi aur kya kya hoga pata nhi ham sath aye ge ya nhi but ake cheez pakki hai iss saal maza bht aye ga and ake important cheez jo jo apne sikhaya hai iss saal wo sab follow kru ga jo jo nahi krne bola hai wo sab bilkul bhi nhi kruga haar baat ka dhyaan rakhu ga sath ho na ho apko khush rakhne ki poori koshish kru gaa and iss saal ko mai unn kuch lines se shuru kru ga jo mai already bol chuka hu apko but still ake baar aur kuki wo hai hi itti pyaari yaar </p>
+            
+            <p>mai bairagi hu... mahadev nhi<br>
+                par aapki kaya se adhik aapki aatma ko chahu ga!!<br>
+                mai premi hu... kanha nahi<br>
+                par aapke naam ko sadev apne naam ke aage lagau ga<br>
+                mai maryadit hu... shri ram nahi<br>
+                par aapke alava mai kisi aur ka na ho pau ga<br>
+            
+            <p>ye to hogya dusro ka aab mere khud ka sunata hu waise mai apke ya bakiyo ke trh utta acha to nhi likhne me but koshish ki hai thodi si rhym to nhi hoga but jo bhi likhu ga straight dil se likhu gaa</p>
+            
+            <p>pata hai apko ki aap kya ho?<br>
+                aap iss banjare ka ghar ko<br>
+                aap wo roshni ho jisse mujhe pyaar bhi hai or jrurat bhi<br>
+                aapse dur reh kar ake cheez to bhut ache se smjh agyi ki apke bina meri jindagi kaisi banjar si hogi<br>
+                wo jindagi bolne lyk bhi nhi hogi<br>
+            </p>
+            <p>par aap ye mat sochna ki bas yahi cheezo ke wjh se mai <br>
+                apke sath rehna chahta hu<br>
+                mai apko pyaar krna chahta hu<br>
+                apke iss sundar mind and body ko explore krna chahta hu<br>
+                apke sath safar to krna hi chahta hu<br>
+                apke haar step pr jo kuch bhi aye usme apke sath suffer bhi krna chahta hu<br>
+                sab kuch krna hai bas ake shart aapke sath<br>
+                apke liye khana banana,apke liye phool lana, apke liye gana<br>
+                although meri awaz bht gandi hai but still<br>
+                ake gane ki bht famous line hai<br>
+                "Usko chupa kar Mein Sab se Kabhi<br>
+                le chalu Kahin door<br>
+                Aankhon ke pyaalo se pita rahu<br>
+                Uske chere ka noor"<br>
+            </p>
+            <p>iss saal ki shuruat bas isi wish ke sath karu ga ki aap wapas ajao...sab theek hojye pahile se bhi behtar apko deeerrr sara pyaar du hmesha khush rakhu fir hmeshaaaa sath raheee.....b</p>
+            <p style="text-align: center; margin-top: 40px;">Forever yours,<br>
+            <span style="font-size: 1.3em; color: #ff1493;">With all my love 💕</span></p>
+            
+            <p style="text-align: center; font-size: 1.2em; margin-top: 30px;">🌹 Happy New Year, Beautiful! 🌹</p>
+        </div>
+        <button onclick="celebrateMore()" style="margin-top: 20px;">Celebrate More! 🎉</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let balloonsPopped = 0;
+        let totalBalloons = 8;
+        let triviaIndex = 0;
+        let correctAnswers = 0;
+        
+        // Customize these questions to make them personal!
+        const triviaQuestions = [
+            { 
+                q: "kis din maine apko propose kiya tha 💕", 
+                options: ["28th december 2024 😊", "5th december 2024 🤝", "18th december 2024💖"], 
+                answer: 2 
+            },
+            { 
+                q: "maine apko infinity wala bracelet kab pehnaya tha 🎊", 
+                options: ["17th august 2025❤️", "4th september 2025 📝", "10th august 2025🎆"], 
+                answer: 0 
+            },
+            { 
+                q: "teachers day wale din mera apko kaha lejane ka plan tha 🎁", 
+                options: ["sundar nursery 💎", "cwg ⏰💕", "cp📱"], 
+                answer: 1 
+            },
+            { 
+                q: "mujhe konsi cheez apme sabse jyada pasand hai😊", 
+                options: ["figure😄", "personality 💝", "eyes 🌟"], 
+                answer: 2 
+            },
+            { 
+                q: "kis din apne mujhe sabse pahili baar kaha tha ki aap mujhe like krte ho 🌈", 
+                options: ["22rd march 2023 💑", "23nd march 2023 💰", "21st march 2023🌟"], 
+                answer: 0 
+            }
+        ];
+
+        function startGames() {
+            document.getElementById('welcomeSection').style.display = 'none';
+            document.getElementById('balloonGame').style.display = 'block';
+            spawnBalloons();
+            updateProgress('balloon');
+        }
+
+        function spawnBalloons() {
+            const container = document.getElementById('balloonContainer');
+            const colors = ['#ff69b4', '#ffb6c1', '#ff1493', '#ffc0cb', '#ff6fa0', '#ff85c1', '#ff4d94', '#ffadd6'];
+            
+            for (let i = 0; i < totalBalloons; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.background = `radial-gradient(circle at 30% 30%, ${colors[i]}, ${colors[(i+1) % colors.length]})`;
+                balloon.style.left = (Math.random() * 85) + '%';
+                balloon.style.top = (Math.random() * 70) + '%';
+                balloon.style.animationDelay = (Math.random() * 2) + 's';
+                
+                balloon.onclick = function() {
+                    this.style.animation = 'explode 0.5s ease-out';
+                    setTimeout(() => this.remove(), 500);
+                    score += 10;
+                    balloonsPopped++;
+                    document.getElementById('score').textContent = score;
+                    document.getElementById('poppedCount').textContent = balloonsPopped;
+                    updateProgress('balloon');
+                    createConfetti(event.clientX, event.clientY);
+                    
+                    if (balloonsPopped >= totalBalloons) {
+                        setTimeout(() => {
+                            alert('Amazing! 🎉 You popped all the balloons! Time for the next challenge!');
+                            document.getElementById('nextGameBtn').style.display = 'inline-block';
+                        }, 500);
+                    }
+                };
+                container.appendChild(balloon);
+            }
+        }
+
+        function updateProgress(type) {
+            if (type === 'balloon') {
+                const progress = (balloonsPopped / totalBalloons) * 100;
+                document.getElementById('balloonProgress').style.width = progress + '%';
+            } else if (type === 'trivia') {
+                const progress = (triviaIndex / triviaQuestions.length) * 100;
+                document.getElementById('triviaProgress').style.width = progress + '%';
+            }
+        }
+
+        function nextGame() {
+            document.getElementById('balloonGame').style.display = 'none';
+            document.getElementById('triviaGame').style.display = 'block';
+            document.getElementById('mainHeader').style.display = 'none';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (triviaIndex < triviaQuestions.length) {
+                const q = triviaQuestions[triviaIndex];
+                document.getElementById('question').textContent = q.q;
+                document.getElementById('feedback').innerHTML = '';
+                
+                const optionsDiv = document.getElementById('options');
+                optionsDiv.innerHTML = '';
+                
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.textContent = opt;
+                    btn.onclick = () => checkAnswer(idx, btn);
+                    optionsDiv.appendChild(btn);
+                });
+            } else {
+                document.getElementById('question').textContent = "🎉 You've completed all the questions! 🎉";
+                document.getElementById('options').innerHTML = '';
+                document.getElementById('revealBtn').style.display = 'inline-block';
+            }
+        }
+
+        function checkAnswer(idx, button) {
+            const isCorrect = idx === triviaQuestions[triviaIndex].answer;
+            const feedbackDiv = document.getElementById('feedback');
+            
+            // Disable all buttons
+            const allButtons = document.querySelectorAll('#options button');
+            allButtons.forEach(btn => btn.disabled = true);
+            
+            if (isCorrect) {
+                correctAnswers++;
+                button.style.background = 'linear-gradient(45deg, #28a745, #5ddb6f)';
+                feedbackDiv.innerHTML = '<div class="feedback correct-feedback">✨ Correct! You\'re amazing! ✨</div>';
+                document.getElementById('correctCount').textContent = correctAnswers;
+                createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            } else {
+                button.style.background = 'linear-gradient(45deg, #dc3545, #ff6b7a)';
+                feedbackDiv.innerHTML = '<div class="feedback wrong-feedback">💕 haww ye nhi yaad...chalo koi nhi yaar chalta hai itta to 💕</div>';
+            }
+            
+            triviaIndex++;
+            updateProgress('trivia');
+            
+            setTimeout(() => {
+                loadQuestion();
+            }, 2000);
+        }
+
+        function revealLetter() {
+            document.getElementById('triviaGame').style.display = 'none';
+            document.getElementById('letterSection').style.display = 'block';
+            
+            // Switch to letter music
+            if (backgroundMusic) {
+                backgroundMusic.pause();
+                backgroundMusic.currentTime = 0;
+            }
+            
+            // Play letter music
+            letterMusic.volume = 0.4; // Set volume to 40%
+            letterMusic.play().then(() => {
+                currentMusic = letterMusic;
+                isMusicPlaying = true;
+                document.getElementById('musicToggle').textContent = '🔊';
+            }).catch(error => {
+                console.log('Letter music play failed:', error);
+            });
+            
+            // Create massive confetti celebration
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti(Math.random() * window.innerWidth, -50);
+                }, i * 50);
+            }
+        }
+
+        function celebrateMore() {
+            for (let i = 0; i < 50; i++) {
+                createConfetti(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+            }
+            alert('🎉💖 I love you! Happy New Year! 💖🎉');
+        }
+
+        function createConfetti(x, y) {
+            const colors = ['#ffd700', '#ff69b4', '#00ffff', '#ff1493', '#ffb6c1', '#98fb98'];
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Fireworks animation
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            firework.style.animationDelay = (Math.random() * 2) + 's';
+            document.getElementById('fireworks').appendChild(firework);
+            setTimeout(() => firework.remove(), 3000);
+        }
+        
+        // Create fireworks periodically
+        setInterval(createFirework, 800);
+        
+        // Initial fireworks
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFirework, i * 200);
+        }
+        
+        // Music control variables
+        let backgroundMusic = document.getElementById('backgroundMusic');
+        let letterMusic = document.getElementById('letterMusic');
+        let isMusicPlaying = false;
+        let currentMusic = null;
+        
+        // Function to start background music when user interacts with page
+        function initializeMusic() {
+            if (!isMusicPlaying) {
+                backgroundMusic.volume = 0.3; // Set volume to 30%
+                backgroundMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    currentMusic = backgroundMusic;
+                    document.getElementById('musicToggle').textContent = '🔊';
+                }).catch(error => {
+                    console.log('Autoplay prevented. User needs to interact first.');
+                });
+            }
+        }
+        
+        // Try to play music on page load (may be blocked by browser)
+        window.addEventListener('load', () => {
+            // Attempt autoplay after a short delay
+            setTimeout(() => {
+                initializeMusic();
+            }, 500);
+        });
+        
+        // Ensure music starts on first user interaction
+        document.body.addEventListener('click', function playOnFirstClick() {
+            initializeMusic();
+            // Remove listener after first click
+            document.body.removeEventListener('click', playOnFirstClick);
+        }, { once: true });
+        
+        // Toggle music on/off
+        function toggleMusic() {
+            if (currentMusic) {
+                if (currentMusic.paused) {
+                    currentMusic.play();
+                    isMusicPlaying = true;
+                    document.getElementById('musicToggle').textContent = '🔊';
+                } else {
+                    currentMusic.pause();
+                    isMusicPlaying = false;
+                    document.getElementById('musicToggle').textContent = '🔇';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
